@@ -334,9 +334,12 @@ bool PrakashPagalAudioProcessor::exportMidiFile(
             }
             sectionOffsetBeats += getSectionLengthBeats(s);
         }
-
-        seq.sortTimestamps();
-        seq.updateMatchedPairs();
+juce::MidiMessageSequence sortedSeq;
+        for (int i = 0; i < seq.getNumEvents(); ++i)
+            if (auto* holder = seq.getEventPointer(i))
+                sortedSeq.addEvent(holder->message);
+        sortedSeq.updateMatchedPairs();
+        seq = sortedSeq;
         midiFile.addTrack(seq);
     }
 
